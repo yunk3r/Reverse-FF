@@ -4,7 +4,7 @@ import * as tf from '@tensorflow/tfjs';
 import { QuestionAnswerState } from '../State/QuestionAnswerState';
 import { QuestionAnswerService } from '../Services/question-answer.service';
 import { FormControl } from '@angular/forms';
-import { take } from 'rxjs';
+import { firstValueFrom, take } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { SettingsComponent } from '../components/settings/settings.component';
 
@@ -16,11 +16,11 @@ import { SettingsComponent } from '../components/settings/settings.component';
 export class HomeComponent implements OnInit {
 
 
-public model!: use.UniversalSentenceEncoder;
+  public model!: use.UniversalSentenceEncoder;
 
-public questionInput = new FormControl('');
+  public questionInput = new FormControl('');
 
-public matchingWords = '';
+  public matchingWords = '';
 
   constructor(public state: QuestionAnswerState,
     private questionAnswerService: QuestionAnswerService,
@@ -34,39 +34,44 @@ public matchingWords = '';
   public async submit() {
     try {
       this.state.submitting$.next(true);
-      const question =  this.state.currentQuestion$.getValue()?.question ?? '';
+      const question = this.state.currentQuestion$.getValue()?.question ?? '';
       let input = this.questionInput.value ?? '';
-      if(input.endsWith('.')) {
+      if (input.endsWith('.')) {
         input = input.substring(0, input.length - 1);
       }
-      const sentences = [question, input]
-      const embeddings = await this.model.embed(sentences);
+      let score = 0;
+      if (this.state.settings$.value.scoringSystem === 'USE') {
+        const sentences = [question, input]
+        const embeddings = await this.model.embed(sentences);
 
-      const sentenceI = tf.slice(embeddings, [0, 0], [1]);
-      const sentenceJ = tf.slice(embeddings, [1, 0], [1]);
-      const sentenceITranspose = false;
-      const sentenceJTransepose = true;
+        const sentenceI = tf.slice(embeddings, [0, 0], [1]);
+        const sentenceJ = tf.slice(embeddings, [1, 0], [1]);
+        const sentenceITranspose = false;
+        const sentenceJTransepose = true;
 
-      const score = (await tf.matMul(sentenceI, sentenceJ,sentenceITranspose, sentenceJTransepose)
-      .data())[0] * 100;
+        score = (await tf.matMul(sentenceI, sentenceJ, sentenceITranspose, sentenceJTransepose)
+          .data())[0] * 100;
+      } else {
+        score = await firstValueFrom(this.questionAnswerService.getLLMScore(question, input))
+      }
 
       this.state.lastScore$.next(Number((score).toFixed(2)));
       this.state.submitting$.next(false);
       let target = 70;
-      if(this.state.settings$.getValue().difficulty === 'Easy') {
+      if (this.state.settings$.getValue().difficulty === 'Easy') {
         target = 65;
       } else if (this.state.settings$.getValue().difficulty === 'Mid') {
         target = 70;
       } else if (this.state.settings$.getValue().difficulty === 'Hard') {
         target = 80;
       }
-      if(score > target) {
+      if (score >= target) {
         this.state.show$.next(true);
       }
     } catch {
       this.state.submitting$.next(false);
     }
-      
+
   }
 
   public getRandomQuestion() {
@@ -88,14 +93,14 @@ public matchingWords = '';
     const questions = this.state.currentQuestion$.getValue()?.question?.split(' ');
     this.matchingWords = '';
     input?.forEach(word => {
-      if(questions?.find(q => q?.toUpperCase()?.replace(/[^\w\s]/gi, "") === word?.toUpperCase() )) {
+      if (questions?.find(q => q?.toUpperCase()?.replace(/[^\w\s]/gi, "") === word?.toUpperCase())) {
         this.matchingWords = this.matchingWords + word + ' ';
       }
     })
 
   }
 
-  public openSettings(){
+  public openSettings() {
     this.dialog.open(SettingsComponent, {
       width: '100%',
       height: '100%',

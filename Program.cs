@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Scalar.AspNetCore;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,12 +16,13 @@ builder.WebHost.UseKestrel(option => option.AddServerHeader = false);
 
 var couchbaseServer = builder.Configuration["CouchBase"];
 
-builder.Services.AddCouchbase(options => {
- options.ConnectionString = $"couchbase://{couchbaseServer}";
- options.UserName = builder.Configuration["CouchUser"];
- options.Password = builder.Configuration["CouchPass"];
- options.HttpIgnoreRemoteCertificateMismatch = true;
- options.KvIgnoreRemoteCertificateNameMismatch = true;
+builder.Services.AddCouchbase(options =>
+{
+    options.ConnectionString = $"couchbase://{couchbaseServer}";
+    options.UserName = builder.Configuration["CouchUser"];
+    options.Password = builder.Configuration["CouchPass"];
+    options.HttpIgnoreRemoteCertificateMismatch = true;
+    options.KvIgnoreRemoteCertificateNameMismatch = true;
 });
 
 builder.Services.AddCouchbaseBucket<INamedBucketProvider>("FF_Data");
@@ -27,12 +30,17 @@ builder.Services.AddCouchbaseBucket<INamedBucketProvider>("FF_Data");
 builder.Services.AddSingleton<IQuestionAnswerRepository, QuestionAnswerRepository>();
 builder.Services.AddSingleton<IQuestionAnswerContext, QuestionAnswerContext>();
 
+builder.Services.AddSingleton<IRankingContext, RankingContext>();
+builder.Services.AddSingleton<IRankingRepository, RankingRepository>();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: "MyCorsPolicy",
-                      policy  =>
+                      policy =>
                       {
-                          policy.WithOrigins("http://localhost:5400", "https://localhost:5401", "https://localhost:44445");
+                          policy.WithOrigins("http://localhost:5400", "https://localhost:5401", "https://localhost:44445")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
                       });
 });
 
@@ -50,6 +58,7 @@ builder.Services.Configure<GzipCompressionProviderOptions>(options =>
 
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
@@ -58,8 +67,11 @@ if (!app.Environment.IsDevelopment())
 {
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     // app.UseHsts();
+    app.MapOpenApi();
+    app.MapScalarApiReference();
 
-} else 
+}
+else
 {
     app.UseCors("MyCorsPolicy");
 }
@@ -77,7 +89,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller}/{action=Index}/{id?}");
 
-app.MapFallbackToFile("index.html");;
+app.MapFallbackToFile("index.html");
 
 app.Run();
 

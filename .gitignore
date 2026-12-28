@@ -233,3 +233,4 @@ _Pvt_Extensions
 ClientApp/.angular
 ClientApp/directories
 ClientApp/node_modules
+LLMModels/*

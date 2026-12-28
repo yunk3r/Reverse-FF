@@ -12,6 +12,7 @@ import { QuestionAnswerState } from 'src/app/State/QuestionAnswerState';
 export class SettingsComponent implements OnInit {
 
   public difficulty = new FormControl('Mid');
+  public scoring = new FormControl('Scoring');
 
   constructor(public dialogRef: MatDialogRef<SettingsComponent>,
     public state: QuestionAnswerState) { }
@@ -19,10 +20,17 @@ export class SettingsComponent implements OnInit {
   ngOnInit(): void {
     this.state.settings$.pipe(take(1)).subscribe(setting => {
       this.difficulty.setValue(setting.difficulty);
+      this.scoring.setValue(setting.scoringSystem)
     });
     this.difficulty.valueChanges.subscribe(d => {
       const s = this.state.settings$.getValue();
       s.difficulty = d ?? 'Mid';
+      this.state.settings$.next(s);
+    })
+
+    this.scoring.valueChanges.subscribe(d => {
+      const s = this.state.settings$.getValue();
+      s.scoringSystem = d ?? 'USE';
       this.state.settings$.next(s);
     })
   }

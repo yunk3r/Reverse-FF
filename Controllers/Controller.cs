@@ -24,7 +24,7 @@ public class QuestionAnswerController : ControllerBase
             var item = await _QuestionAnswerContext.GetRandomQuestionAnswer();
             return Ok(item);
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             return BadRequest(null);
         }
@@ -64,11 +64,4 @@ public class QuestionAnswerController : ControllerBase
     {
         return await _QuestionAnswerContext.ProcessFile7();
     }
-
-    // [Route("Compare/{s1}/{s2}")]
-    // [HttpGet]
-    // public  string Compare(string s1, string s2)
-    // {
-    //     return _QuestionAnswerContext.Compare(s1,s2);
-    // }
 }
