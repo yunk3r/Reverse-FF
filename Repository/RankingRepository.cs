@@ -94,44 +94,47 @@ public class RankingRepository : IRankingRepository, IDisposable
 
                 Do not calculate similarity based on shared keywords alone.
 
-                SCORING SCALE:
+                SPECIFICITY AND GENERIC RESPONSE PENALTIES:
+
+                A response must preserve the defining context of the
+                question to receive a high score.
+
+                A response that could apply to thousands of unrelated
+                questions should not receive a high score.
+
+                Use these guidelines:
 
                 90-100:
-                Essentially the same meaning and intent.
-                Includes direct paraphrases and equivalent expressions.
+                The response directly expresses the central concept,
+                even if phrased differently.
 
-                80-89:
-                Very strong similarity.
-                Most important concepts and relationships are preserved.
-                There may be minor differences in specificity.
+                70-89:
+                The response preserves most of the central meaning,
+                but omits some important context.
 
-                70-79:
-                Strong similarity.
-                The central meaning is preserved, but some important
-                details or context are missing.
-
-                60-69:
-                Moderate-to-strong similarity.
-                Several important concepts overlap, but the response
-                does not fully preserve the original intent.
-
-                50-59:
-                Moderate similarity.
-                The response is related to the question and captures
-                some of its meaning, but important concepts,
-                relationships, or context are missing.
+                50-69:
+                The response has a meaningful conceptual connection,
+                but misses an important part of the question.
 
                 30-49:
-                Weak similarity.
-                There is some topical overlap, but the underlying
-                meaning or intent is substantially different.
+                The response has only a broad or indirect association
+                with the question.
 
                 10-29:
-                Very little similarity.
-                Only minor conceptual overlap exists.
+                The response shares almost no meaningful concepts.
 
-                1-9:
-                Essentially unrelated.
+                IMPORTANT SCORE LIMITS:
+
+                If the response only expresses a generic emotion,
+                opinion, or description without preserving the
+                question's defining context, the score should generally
+                not exceed 50.
+
+                If the response only shares a broad association with
+                the question, the score should generally not exceed 40.
+
+                Do not confuse being applicable to a situation with
+                expressing the same meaning as the question.
 
                 IMPORTANT CALIBRATION EXAMPLES:
 
@@ -241,6 +244,17 @@ public class RankingRepository : IRankingRepository, IDisposable
                 Reason:
                 The response captures the general subject but loses
                 the important context of uncommon juice production.
+
+                Example 8:
+
+                Question:
+                "Which word do you dread hearing at the dentist's office?"
+
+                Response:
+                "Something you don't want to have"
+
+                Score:
+                35.0
 
                 FINAL INSTRUCTIONS:
 
