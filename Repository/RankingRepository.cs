@@ -12,6 +12,12 @@ using LLama.Sampling;
 
 public class RankingRepository : IRankingRepository, IDisposable
 {
+    private const string ScoreGrammar = """
+        root ::= "{" ws "\"score\"" ws ":" ws number ws "}"
+        number ::= [0-9]+ ("." [0-9]+)?
+        ws ::= [ \t\n\r]*
+        """;
+
     private readonly LLamaWeights _model;
     private readonly StatelessExecutor _executor;
     private bool _disposed;
@@ -316,11 +322,12 @@ public class RankingRepository : IRankingRepository, IDisposable
         var result = new StringBuilder();
         var inferenceParams = new InferenceParams
         {
-            MaxTokens = 32,
+            MaxTokens = 50,
             SamplingPipeline = new DefaultSamplingPipeline
             {
                 Temperature = 0.0f,
-                TopK = 1
+                TopK = 1,
+                Grammar = new Grammar(ScoreGrammar, "root")
             }
         };
 

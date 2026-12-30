@@ -23,7 +23,7 @@ public class RankingContext : IRankingContext
         await _semaphore.WaitAsync();
         try
         {
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
             var score = await _rankingRepo.GetRankedResponsesAsync(response, questionAnswer.Question, cts.Token);
             return score;
 
