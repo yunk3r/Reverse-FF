@@ -15,12 +15,17 @@ code {
   border-color: #1861ac;
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
 
-/* MDC form field: white outline and label on the dark background.
-   The notch keeps Material's transparent left/right borders (label gap);
-   only its top/bottom borders follow the outline color. */
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
 .mat-mdc-form-field .mat-mdc-text-field-wrapper .mdc-notched-outline .mdc-notched-outline__leading,
 .mat-mdc-form-field .mat-mdc-text-field-wrapper .mdc-notched-outline .mdc-notched-outline__trailing,
 .mat-mdc-form-field .mat-mdc-text-field-wrapper:hover .mdc-notched-outline .mdc-notched-outline__leading,
@@ -40,4 +45,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 .mat-mdc-form-field .mat-mdc-text-field-wrapper {
   padding-bottom: .5em;
+}
+
+button.mat-mdc-button-base {
+  letter-spacing: normal;
 }

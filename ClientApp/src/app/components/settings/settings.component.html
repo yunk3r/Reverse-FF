@@ -1,5 +1,5 @@
 <div mat-dialog-title>Settings</div>
-<div mat-dialog-content style="height: 65%;">
+<div mat-dialog-content>
     <div>
         Difficulty:
         <mat-button-toggle-group [formControl]="difficulty" style="margin-left: 15px;">
@@ -9,7 +9,7 @@
         </mat-button-toggle-group>
     </div>
     <div style="margin-top: 10px">
-        Scoring
+        Scoring:
         <mat-button-toggle-group [formControl]="scoring" style="margin-left: 15px;">
             <mat-button-toggle value="USE">Universal Sentence Encoder</mat-button-toggle>
             <mat-button-toggle value="LLM">LLM</mat-button-toggle>

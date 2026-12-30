@@ -103,8 +103,7 @@ export class HomeComponent implements OnInit {
   public openSettings() {
     this.dialog.open(SettingsComponent, {
       width: '100%',
-      height: '100%',
-      maxWidth: '400px',
+      maxWidth: '480px',
       maxHeight: '300px'
     });
   }
