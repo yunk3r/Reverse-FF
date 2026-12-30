@@ -4,13 +4,9 @@ using Reverse_FF;
 public class QuestionAnswerContext : IQuestionAnswerContext
 {
     private IQuestionAnswerRepository _QuestionAnswerRepository;
-    public QuestionAnswerContext (IQuestionAnswerRepository QuestionAnswerRepository)
+    public QuestionAnswerContext(IQuestionAnswerRepository QuestionAnswerRepository)
     {
         _QuestionAnswerRepository = QuestionAnswerRepository;
-    }
-    public string Compare(string s1, string s2)
-    {
-        return "1";
     }
 
     public async Task<QuestionAnswer> GetRandomQuestionAnswer()
@@ -20,15 +16,15 @@ public class QuestionAnswerContext : IQuestionAnswerContext
         return await _QuestionAnswerRepository.GetQuestionAnswerById(randomId);
     }
 
-     public async Task<bool> ProcessFile3()
-     {
+    public async Task<bool> ProcessFile3()
+    {
         using (var sr = new StreamReader("DataFiles/3_Answers.csv"))
         {
-            while(sr.Peek() >= 0)
+            while (sr.Peek() >= 0)
             {
                 var line = sr.ReadLine();
                 var parts = line?.Split("|").ToList();
-                if(parts?.Count == 7)
+                if (parts?.Count == 7)
                 {
                     await Process(parts);
                 }
@@ -38,19 +34,19 @@ public class QuestionAnswerContext : IQuestionAnswerContext
                 }
             }
             return true;
-            
-        }
-     }
 
-     public async Task<bool> ProcessFile4()
-     {
+        }
+    }
+
+    public async Task<bool> ProcessFile4()
+    {
         using (var sr = new StreamReader("DataFiles/4_Answers.csv"))
         {
-            while(sr.Peek() >= 0)
+            while (sr.Peek() >= 0)
             {
                 var line = sr.ReadLine();
                 var parts = line?.Split("|").ToList();
-                if(parts?.Count == 9)
+                if (parts?.Count == 9)
                 {
                     await Process(parts);
                 }
@@ -60,7 +56,7 @@ public class QuestionAnswerContext : IQuestionAnswerContext
                 }
             }
             return true;
-            
+
         }
     }
 
@@ -68,11 +64,11 @@ public class QuestionAnswerContext : IQuestionAnswerContext
     {
         using (var sr = new StreamReader("DataFiles/5_Answers.csv"))
         {
-            while(sr.Peek() >= 0)
+            while (sr.Peek() >= 0)
             {
                 var line = sr.ReadLine();
                 var parts = line?.Split("|").ToList();
-                if(parts?.Count == 11)
+                if (parts?.Count == 11)
                 {
                     await Process(parts);
                 }
@@ -82,7 +78,7 @@ public class QuestionAnswerContext : IQuestionAnswerContext
                 }
             }
             return true;
-            
+
         }
     }
 
@@ -90,33 +86,11 @@ public class QuestionAnswerContext : IQuestionAnswerContext
     {
         using (var sr = new StreamReader("DataFiles/6_Answers.csv"))
         {
-            while(sr.Peek() >= 0)
+            while (sr.Peek() >= 0)
             {
                 var line = sr.ReadLine();
                 var parts = line?.Split("|").ToList();
-                if(parts?.Count == 13)
-                {
-                   await Process(parts);
-                }
-                else
-                {
-                    Console.WriteLine($"Not enought items {line}");
-                }
-            }
-            return true;
-            
-        }
-    }
-
-    public async Task<bool> ProcessFile7()
-    {
-        using (var sr = new StreamReader("DataFiles/7_Answers.csv"))
-        {
-            while(sr.Peek() >= 0)
-            {
-                var line = sr.ReadLine();
-                var parts = line?.Split("|").ToList();
-                if(parts?.Count == 15)
+                if (parts?.Count == 13)
                 {
                     await Process(parts);
                 }
@@ -126,11 +100,33 @@ public class QuestionAnswerContext : IQuestionAnswerContext
                 }
             }
             return true;
-            
+
         }
     }
 
-    private async Task<bool> Process (List<String> parts)
+    public async Task<bool> ProcessFile7()
+    {
+        using (var sr = new StreamReader("DataFiles/7_Answers.csv"))
+        {
+            while (sr.Peek() >= 0)
+            {
+                var line = sr.ReadLine();
+                var parts = line?.Split("|").ToList();
+                if (parts?.Count == 15)
+                {
+                    await Process(parts);
+                }
+                else
+                {
+                    Console.WriteLine($"Not enought items {line}");
+                }
+            }
+            return true;
+
+        }
+    }
+
+    private async Task<bool> Process(List<String> parts)
     {
         try
         {
@@ -139,7 +135,7 @@ public class QuestionAnswerContext : IQuestionAnswerContext
                 Question = parts[0]
             };
 
-            for(int i = 1; i < parts.Count; i = i + 2)
+            for (int i = 1; i < parts.Count; i = i + 2)
             {
                 var answer = new Answer
                 {
@@ -148,19 +144,19 @@ public class QuestionAnswerContext : IQuestionAnswerContext
                 };
                 questionAnswer.Answers.Add(answer);
             }
-            if(questionAnswer.Answers.All(x => int.TryParse(x.AnswerText, out _)))
+            if (questionAnswer.Answers.All(x => int.TryParse(x.AnswerText, out _)))
             {
                 Console.WriteLine("All numbers. Skipping");
             }
             else
             {
-              //  await _QuestionAnswerRepository.AddQuestionAnswer(questionAnswer);
+                //  await _QuestionAnswerRepository.AddQuestionAnswer(questionAnswer);
             }
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             Console.WriteLine(e.GetBaseException());
-        }  
-        return true;     
+        }
+        return true;
     }
 }

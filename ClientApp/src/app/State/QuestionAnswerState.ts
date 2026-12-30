@@ -10,7 +10,7 @@ import { default_settings, Settings } from "../models/settings";
 export class QuestionAnswerState {
 
     public currentQuestion$ = new BehaviorSubject<QuestionAnswer | null>(null);
-    public lastScore$ = new BehaviorSubject<Number | null>(null);
+    public lastScore$ = new BehaviorSubject<number | null>(null);
     public show$ = new BehaviorSubject<boolean>(false);
     public settings$ = new BehaviorSubject<Settings>(default_settings);
     public showMatching$ = new BehaviorSubject<boolean>(false);

@@ -14,5 +14,4 @@ public interface IQuestionAnswerContext
 
     Task<bool> ProcessFile7();
 
-    String Compare(String s1, String s2);
 }
