@@ -16,7 +16,7 @@
     <PackageReference Include="Couchbase.Extensions.DependencyInjection" Version="3.10.2" />
     <PackageReference Include="CouchbaseNetClient" Version="3.10.2" />
     <PackageReference Include="LLamaSharp.Backend.Cpu" Version="1.1.2" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="10.0.16" />
     <PackageReference Include="LlamaSharp" Version="1.1.2" />
     <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
