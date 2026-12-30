@@ -18,22 +18,26 @@ code {
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
-.mat-form-field-appearance-outline .mat-form-field-outline {
+/* MDC form field: white outline and label on the dark background.
+   The notch keeps Material's transparent left/right borders (label gap);
+   only its top/bottom borders follow the outline color. */
+.mat-mdc-form-field .mat-mdc-text-field-wrapper .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field .mat-mdc-text-field-wrapper .mdc-notched-outline .mdc-notched-outline__trailing,
+.mat-mdc-form-field .mat-mdc-text-field-wrapper:hover .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field .mat-mdc-text-field-wrapper:hover .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: white;
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field .mat-mdc-text-field-wrapper:hover .mdc-notched-outline .mdc-notched-outline__notch {
+  border-top-color: white;
+  border-bottom-color: white;
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper .mdc-floating-label {
   color: white;
 }
 
-.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline {
-  color: white;
-}
-
-.mat-form-field.mat-focused .mat-form-field-label {
-  color:white;
-}
-
-.mat-form-field-label {
-  color: white;
-}
-
-.mat-form-field-wrapper {
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
   padding-bottom: .5em;
 }

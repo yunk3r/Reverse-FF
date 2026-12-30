@@ -5,7 +5,7 @@ import { QuestionAnswerState } from '../State/QuestionAnswerState';
 import { QuestionAnswerService } from '../Services/question-answer.service';
 import { FormControl } from '@angular/forms';
 import { firstValueFrom, take } from 'rxjs';
-import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { SettingsComponent } from '../components/settings/settings.component';
 
 @Component({
