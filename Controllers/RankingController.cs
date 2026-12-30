@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 [Route("[controller]")]
 public class RankingController : ControllerBase
 {
-    private readonly IRankingRepository _repository;
+    private readonly IRankingContext _context;
 
-    public RankingController(IRankingRepository repository)
+    public RankingController(IRankingContext context)
     {
-        _repository = repository;
+        _context = context;
     }
 
     [HttpPost("rank")]
@@ -23,18 +23,17 @@ public class RankingController : ControllerBase
             return BadRequest();
         }
 
-        // Longest question on db is 127.
-        if (request.Question.Length > 130)
-        {
-            return BadRequest("Question is too long");
-        }
-
         if (request.Response.Length > 150)
         {
             return BadRequest("Response is too long");
         }
 
-        var ranked = await _repository.GetRankedResponsesAsync(request.Response, request.Question);
+        var ranked = await _context.GetRankedResponsesAsync(request.QuestionNumber, request.Response);
+        if (ranked == null)
+        {
+            return NotFound();
+        }
+
         return Ok(ranked);
     }
 }

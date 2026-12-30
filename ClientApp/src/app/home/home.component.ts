@@ -52,7 +52,7 @@ export class HomeComponent implements OnInit {
         score = (await tf.matMul(sentenceI, sentenceJ, sentenceITranspose, sentenceJTransepose)
           .data())[0] * 100;
       } else {
-        score = await firstValueFrom(this.questionAnswerService.getLLMScore(question, input))
+        score = await firstValueFrom(this.questionAnswerService.getLLMScore(this.state.currentQuestion$.getValue()?.questionNumber ?? 0, input))
       }
 
       this.state.lastScore$.next(Number((score).toFixed(2)));

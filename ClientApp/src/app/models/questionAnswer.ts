@@ -1,5 +1,5 @@
 export interface QuestionAnswer {
-    questionNumber: Number;
+    questionNumber: number;
     question: string;
     answers: Answer[];
 }

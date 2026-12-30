@@ -25,8 +25,8 @@ export class QuestionAnswerService {
     return this.http.get<QuestionAnswer>(url);
   }
 
-  public getLLMScore(question: string, response: string): Observable<number> {
+  public getLLMScore(questionNumber: number, response: string): Observable<number> {
     const url = `${this.baseUrl}Ranking/rank`
-    return this.http.post<number>(url, { question, response });
+    return this.http.post<number>(url, { questionNumber, response });
   }
 }

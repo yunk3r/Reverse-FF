@@ -4,6 +4,6 @@ namespace Reverse_FF;
 
 public class RankRequest
 {
-    public string Question { get; set; }
+    public long QuestionNumber { get; set; }
     public string Response { get; set; }
 }
